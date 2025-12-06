@@ -1,0 +1,61 @@
+{% extends 'contacts/base.html' %}
+{% block content %}
+
+<h2 class="mb-3">All Contacts</h2>
+
+<!-- Birthday Reminder -->
+{% if todays_birthdays %}
+<div class="alert alert-success">
+    <h5>🎉 Today’s Birthdays:</h5>
+    <ul>
+        {% for person in todays_birthdays %}
+            <li><strong>{{ person.name }}</strong> — {{ person.birthday }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<!-- Search Bar -->
+<form method="GET" class="input-group mb-4">
+    <input type="text" name="search" class="form-control" placeholder="Search contacts..."
+           value="{{ search_query }}">
+    <button class="btn btn-primary">Search</button>
+</form>
+
+<!-- Export CSV -->
+<a href="/export/" class="btn btn-warning mb-3">⬇ Export Contacts (CSV)</a>
+
+<!-- Contacts Table -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Birthday</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for contact in contacts %}
+        <tr>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.email }}</td>
+            <td>{{ contact.phone }}</td>
+            <td>{{ contact.birthday }}</td>
+            <td>
+                <a href="/edit/{{ contact.id }}/" class="btn btn-primary btn-sm">Edit</a>
+
+                <a href="/delete/{{ contact.id }}/" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No contacts found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
